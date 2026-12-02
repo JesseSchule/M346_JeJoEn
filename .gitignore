@@ -1,0 +1,12 @@
+# Abhängigkeiten und Build-Artefakte
+node_modules/
+*.zip
+
+# Lokale Konfiguration, Test-Output, Credentials (niemals committen!)
+.env
+output/
+.aws/
+credentials
+
+# Betriebssystem
+.DS_Store
