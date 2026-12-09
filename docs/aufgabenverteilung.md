@@ -1,9 +1,9 @@
 # Aufgabenverteilung
 
-Gruppe **JeJoEn**: Jesse, Johannes, Enes. Abgabe: Freitag, 18.12.2026, 23:59.
+Gruppe **JeJoEn**: Jesse, Johannes, Enes. Abgabe: Mittwoch, 23.12.2026, 23:59 (Link per Teams an die Lehrperson). Projektprüfung: Mittwoch, 06.01.2027.
 
 «Verantwortlich» heisst: Die Person testet ihren Bereich im Learner Lab, passt ihn an, committet
-ihn mit dem eigenen GitHub-Account und kann ihn in der Einzelprüfung am 07.01.2027 erklären.
+ihn mit dem eigenen GitHub-Account und kann ihn in der Einzelprüfung am 06.01.2027 erklären.
 Alle drei müssen am Schluss aber **jede** Komponente verstehen.
 
 ## Verteilung
@@ -33,8 +33,9 @@ weil er nicht an den Skripten gearbeitet hat und das README wie die Lehrperson l
 | Technischer Durchstich | 05.12. | `init.sh` legt Buckets, Lambda, Trigger an | `init.sh` am 09.12. erstmals im Learner Lab ausgeführt |
 | Funktion | 10.12. | Lambda und `test.sh` funktionieren | Entwurf vorhanden, Test im Learner Lab offen |
 | Härten | 13.12. | Skripte mehrfach ausführbar, Namen konfigurierbar | offen |
-| Tests & Doku | 16.12. | ≥ 3 Testfälle mit Screenshots, Doku komplett | offen |
-| Abnahme | 18.12. | Frischer Testlauf nur nach README, Abgabe | offen |
+| Tests & Doku | 18.12. | ≥ 3 Testfälle mit Screenshots, Doku komplett | offen |
+| Abnahme | 22.12. | Frischer Testlauf nur nach README, Lücken schliessen | offen |
+| Abgabe | 23.12. | Repo-Link per Teams an die Lehrperson, danach keine Commits mehr | offen |
 
 ## Reflexion
 
