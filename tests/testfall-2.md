@@ -1,4 +1,4 @@
-[← README](../../README.md) · [Testprotokoll](../testprotokoll.md)
+[← README](../README.md) · [Testprotokoll](README.md)
 
 # Testfall 2 – Mehrere bekannte Personen
 
@@ -27,7 +27,7 @@ Es werden drei Personen erkannt, unbekannte Gesichter: 0.
 | Zendaya | 99,98 % |
 | Jimmy Hansra | 83,56 % |
 
-![Testfall 2: Ausgabe von test.sh](../images/test2-terminal.png)
+![Testfall 2: Ausgabe von test.sh](images/test2-terminal.png)
 
 *Abbildung: Terminal mit Uhrzeit und Ausgabe von `test.sh` für Testfall 2.*
 
@@ -37,4 +37,4 @@ Bestanden. Mehrere Personen auf einem Foto werden erkannt und einzeln ausgegeben
 
 ---
 
-[← Testfall 1](testfall-1.md) · [Übersicht](../testprotokoll.md) · [Testfall 3 →](testfall-3.md)
+[← Testfall 1](testfall-1.md) · [Übersicht](README.md) · [Testfall 3 →](testfall-3.md)

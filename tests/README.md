@@ -23,10 +23,10 @@ Die Testfotos liegen aus Urheberrechtsgründen **nicht** im Repository. Die Scre
 
 | Nr. | Testfall | Zeitpunkt | Erwartet | Resultat | Protokoll |
 |---|---|---|---|---|---|
-| 1 | Eine bekannte Person | 11:10:07 | Person wird erkannt | ✔ bestanden | [Testfall 1](tests/testfall-1.md) |
-| 2 | Mehrere bekannte Personen | 11:10:40 | Alle Personen werden erkannt | ✔ bestanden | [Testfall 2](tests/testfall-2.md) |
-| 3 | Keine bekannte Person | 11:11:32 | Leeres Ergebnis, kein Absturz | ✔ bestanden | [Testfall 3](tests/testfall-3.md) |
-| 4 | Ungültige Datei | 11:12:17 | Verständliche Fehlermeldung, kein Absturz | ✔ bestanden | [Testfall 4](tests/testfall-4.md) |
+| 1 | Eine bekannte Person | 11:10:07 | Person wird erkannt | ✔ bestanden | [Testfall 1](testfall-1.md) |
+| 2 | Mehrere bekannte Personen | 11:10:40 | Alle Personen werden erkannt | ✔ bestanden | [Testfall 2](testfall-2.md) |
+| 3 | Keine bekannte Person | 11:11:32 | Leeres Ergebnis, kein Absturz | ✔ bestanden | [Testfall 3](testfall-3.md) |
+| 4 | Ungültige Datei | 11:12:17 | Verständliche Fehlermeldung, kein Absturz | ✔ bestanden | [Testfall 4](testfall-4.md) |
 
 ## Gesamtfazit
 
@@ -36,4 +36,4 @@ mehrfach hintereinander mit verschiedenen Bildern verwendet.
 
 ---
 
-[← README](../README.md) · [Testfall 1 →](tests/testfall-1.md)
+[← README](../README.md) · [Testfall 1 →](testfall-1.md)
