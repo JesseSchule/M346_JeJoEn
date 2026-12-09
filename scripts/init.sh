@@ -20,7 +20,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # Zentrale Konfiguration einlesen (Region, Bucket-Prefixe, Lambda-Name, ...)
-# shellcheck source=../config.env
+# shellcheck source=/dev/null
 source ./config.env
 
 # Region für alle folgenden aws-Befehle festlegen; Pager ausschalten, damit
