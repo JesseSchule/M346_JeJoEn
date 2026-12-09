@@ -1,6 +1,6 @@
 // =============================================================================
 // index.mjs – Lambda-Funktion FaceRecognition
-// Autor:  Johannes
+// Autor:  Jesse
 // Datum:  2026-12-09
 // Quellen:
 //   - https://docs.aws.amazon.com/rekognition/latest/APIReference/API_RecognizeCelebrities.html
