@@ -6,9 +6,9 @@ Gruppe **JeJoEn**: Jesse, Johannes, Enes. Abgabe: Freitag, 18.12.2026, 23:59.
 
 | Bereich | Hauptverantwortung | Review |
 |---|---|---|
-| `scripts/init.sh`, `config.env` (Infrastruktur) | Jesse | Johannes |
-| `lambda/index.mjs` (Lambda-Code) | Johannes | Enes |
-| `scripts/test.sh`, [Testprotokoll](testprotokoll.md), Screenshots | Enes | Jesse |
+| `scripts/init.sh`, `config.env` (Infrastruktur) | Johannes | Jesse |
+| `lambda/index.mjs` (Lambda-Code) | Jesse | Enes |
+| `scripts/test.sh`, [Testprotokoll](testprotokoll.md), Screenshots | Enes | Johannes |
 | `README.md`, [KI-Nutzung](ki-nutzung.md), dieses Dokument | alle (eigene Abschnitte) | alle |
 
 Jede Person committet ihre Arbeit mit dem eigenen GitHub-Account.
