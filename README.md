@@ -11,7 +11,7 @@ auswerten und legt das Ergebnis als JSON in einem zweiten Bucket ab. Name und Tr
 
 | Kapitel | Inhalt |
 |---|---|
-| [Überblick](#überblick) | Ausgangslage und Projektziele |
+| [Überblick](#überblick) | Ausgangslage |
 | [Architektur](#architektur) | Grafik, Legende, Komponenten |
 | [Anleitung](#anleitung) | Voraussetzungen, Inbetriebnahme, Konfiguration, Verwendung, Fehlersuche |
 | [Tests](#tests) | Übersicht und Links zu den Testprotokollen |
@@ -28,15 +28,6 @@ auswerten und legt das Ergebnis als JSON in einem zweiten Bucket ab. Name und Tr
 (Infrastructure as Code) bereitgestellt werden. Wir verwenden das AWS Learner Lab (Region `us-east-1`,
 vorhandene IAM-Rolle `LabRole`, es dürfen keine eigenen Rollen erstellt werden) und einen Linux-Client
 mit AWS CLI v2.
-
-**Projektziele:**
-
-- Zwei S3-Buckets: ein In-Bucket für Fotos und ein Out-Bucket für Ergebnisse
-- Eine Lambda-Funktion in JavaScript (Node.js), die beim Upload ins In-Bucket durch einen Trigger startet
-- Erkennung bekannter Persönlichkeiten mit Amazon Rekognition (`RecognizeCelebrities`)
-- Vollständiges Ergebnis als JSON im Out-Bucket, Name und MatchConfidence auf der Konsole bzw. im Log
-- Ein Installationsskript ([`scripts/init.sh`](scripts/init.sh)) und ein Testskript ([`scripts/test.sh`](scripts/test.sh))
-- Dokumentation in Markdown mit Testprotokollen
 
 ## Architektur
 
@@ -118,6 +109,7 @@ Alle Namen lassen sich an **einer** Stelle ändern: [`config.env`](config.env).
 | `OUT_BUCKET_PREFIX` | Name des Out-Buckets (Account-ID wird angehängt) | `facerecognition-out` |
 | `LAMBDA_NAME` | Name der Lambda-Funktion | `facerecognition-lambda` |
 | `LAMBDA_RUNTIME` | Node.js-Runtime | `nodejs22.x` |
+| `LAMBDA_HANDLER` | Einstiegsfunktion im Lambda-Code (nicht ändern) | `index.handler` |
 | `LAB_ROLE_NAME` | Bestehende IAM-Rolle im Learner Lab | `LabRole` |
 
 Bucket-Namen sind weltweit eindeutig, deshalb hängen die Skripte die AWS-Account-ID an
