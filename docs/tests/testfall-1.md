@@ -1,0 +1,34 @@
+[← README](../../README.md) · [Testprotokoll](../testprotokoll.md)
+
+# Testfall 1 – Eine bekannte Person
+
+| Angabe | Wert |
+|---|---|
+| Testperson | Johannes |
+| Zeitpunkt | Mittwoch, 09.12.2026, 11:10:07 (MEZ) |
+| Aufruf | `./scripts/test.sh test-images/beispiel.jpg` |
+| Ergebnis | ✔ bestanden |
+
+## Ausgangslage
+
+Service ist installiert. Testfoto `beispiel.jpg` zeigt eine bekannte Person (Porträtfoto).
+
+## Erwartetes Resultat
+
+Die Person wird mit hoher MatchConfidence erkannt, es gibt keine unbekannten Gesichter.
+
+## Tatsächliches Resultat
+
+Erkannt wird **Donald Trump** mit **100 %** MatchConfidence, unbekannte Gesichter: 0. Das Ergebnis liegt als `beispiel.jpg.json` im Out-Bucket.
+
+![Testfall 1: Ausgabe von test.sh](../images/test1-terminal.png)
+
+*Abbildung: Terminal mit Uhrzeit und Ausgabe von `test.sh` für Testfall 1.*
+
+## Fazit
+
+Bestanden. Der gesamte Ablauf (Upload, Trigger, Rekognition, JSON, Ausgabe) funktioniert. Massnahmen sind nicht nötig.
+
+---
+
+[Übersicht](../testprotokoll.md) · [Testfall 2 →](testfall-2.md)
