@@ -31,7 +31,7 @@ weil er nicht an den Skripten gearbeitet hat und das README wie die Lehrperson l
 |---|---|---|---|
 | Setup | 03.12. | Repo, Rollen, Learner Lab bei allen lauffähig | Repo-Skelett am 09.12. |
 | Technischer Durchstich | 05.12. | `init.sh` legt Buckets, Lambda, Trigger an | `init.sh` am 09.12. erstmals im Learner Lab ausgeführt |
-| Funktion | 10.12. | Lambda und `test.sh` funktionieren | Entwurf vorhanden, Test im Learner Lab offen |
+| Funktion | 10.12. | Lambda und `test.sh` funktionieren | Am 09.12. im Learner Lab getestet (bekannte Person, mehrere Personen, unbekanntes Gesicht) |
 | Härten | 13.12. | Skripte mehrfach ausführbar, Namen konfigurierbar | offen |
 | Tests & Doku | 18.12. | ≥ 3 Testfälle mit Screenshots, Doku komplett | offen |
 | Abnahme | 22.12. | Frischer Testlauf nur nach README, Lücken schliessen | offen |
