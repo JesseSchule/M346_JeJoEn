@@ -18,6 +18,7 @@ Eingesetztes Tool: **Claude Code (Anthropic)** als Programmierassistent im Chat.
 | `scripts/test.sh` | Von Claude geschrieben, mit simulierter AWS-CLI geprüft | Mit eigenen Fotos im Learner Lab getestet |
 | `lambda/index.mjs` | Von Claude geschrieben, mit simuliertem SDK geprüft | Im Learner Lab mit Rekognition getestet |
 | `README.md`, `docs/` | Entwürfe von Claude | Inhalte werden vom Team geprüft und ergänzt |
+| `docs/testprotokoll.md` | Text von Claude aus unseren Screenshots formuliert | Tests selbst durchgeführt, Screenshots selbst gemacht, Ergebnisse geprüft |
 
 Bis zum Stand vom 09.12.2026 haben wir am KI-Code noch nichts geändert. Spätere Anpassungen tragen wir
 hier nach.
