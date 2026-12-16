@@ -1,4 +1,4 @@
-[← README](../../README.md) · [Testprotokoll](../testprotokoll.md)
+[← README](../README.md) · [Testprotokoll](README.md)
 
 # Testfall 3 – Keine bekannte Person
 
@@ -21,7 +21,7 @@ Leeres Ergebnis ohne Absturz, `test.sh` meldet, dass keine bekannte Person erkan
 
 `test.sh` gibt «Keine bekannte Person erkannt.» aus, unbekannte Gesichter: 1. In der JSON-Datei ist `CelebrityFaces` leer, das Gesicht steht unter `UnrecognizedFaces`.
 
-![Testfall 3: Ausgabe von test.sh](../images/test3-terminal.png)
+![Testfall 3: Ausgabe von test.sh](images/test3-terminal.png)
 
 *Abbildung: Terminal mit Uhrzeit und Ausgabe von `test.sh` für Testfall 3.*
 
@@ -31,4 +31,4 @@ Bestanden. Das Fehlen eines Treffers führt zu keinem Fehler, das Gesicht wird a
 
 ---
 
-[← Testfall 2](testfall-2.md) · [Übersicht](../testprotokoll.md) · [Testfall 4 →](testfall-4.md)
+[← Testfall 2](testfall-2.md) · [Übersicht](README.md) · [Testfall 4 →](testfall-4.md)

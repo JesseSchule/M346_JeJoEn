@@ -1,4 +1,4 @@
-[← README](../../README.md) · [Testprotokoll](../testprotokoll.md)
+[← README](../README.md) · [Testprotokoll](README.md)
 
 # Testfall 1 – Eine bekannte Person
 
@@ -21,7 +21,7 @@ Die Person wird mit hoher MatchConfidence erkannt, es gibt keine unbekannten Ges
 
 Erkannt wird **Donald Trump** mit **100 %** MatchConfidence, unbekannte Gesichter: 0. Das Ergebnis liegt als `beispiel.jpg.json` im Out-Bucket.
 
-![Testfall 1: Ausgabe von test.sh](../images/test1-terminal.png)
+![Testfall 1: Ausgabe von test.sh](images/test1-terminal.png)
 
 *Abbildung: Terminal mit Uhrzeit und Ausgabe von `test.sh` für Testfall 1.*
 
@@ -31,4 +31,4 @@ Bestanden. Der gesamte Ablauf (Upload, Trigger, Rekognition, JSON, Ausgabe) funk
 
 ---
 
-[Übersicht](../testprotokoll.md) · [Testfall 2 →](testfall-2.md)
+[Übersicht](README.md) · [Testfall 2 →](testfall-2.md)

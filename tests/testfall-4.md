@@ -1,4 +1,4 @@
-[← README](../../README.md) · [Testprotokoll](../testprotokoll.md)
+[← README](../README.md) · [Testprotokoll](README.md)
 
 # Testfall 4 – Ungültige Datei
 
@@ -21,7 +21,7 @@ Die Lambda meldet den Fehler, `test.sh` zeigt eine verständliche Fehlermeldung 
 
 `test.sh` gibt aus: `FEHLER: Lambda meldet: InvalidImageFormatException: Request has invalid image format`. Das Skript bricht danach ab. Das Ergebnis ist schon vor dem Timeout eingetroffen.
 
-![Testfall 4: Ausgabe von test.sh](../images/test4-terminal.png)
+![Testfall 4: Ausgabe von test.sh](images/test4-terminal.png)
 
 *Abbildung: Terminal mit Uhrzeit und Ausgabe von `test.sh` für Testfall 4.*
 
@@ -31,4 +31,4 @@ Bestanden. Die Fehlerbehandlung der Lambda funktioniert: Der Fehler landet als J
 
 ---
 
-[← Testfall 3](testfall-3.md) · [Übersicht](../testprotokoll.md)
+[← Testfall 3](testfall-3.md) · [Übersicht](README.md)

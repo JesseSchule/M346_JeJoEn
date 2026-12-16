@@ -16,7 +16,7 @@ auswerten und legt das Ergebnis als JSON in einem zweiten Bucket ab. Name und Tr
 | [Anleitung](#anleitung) | Voraussetzungen, Inbetriebnahme, Konfiguration, Verwendung, Fehlersuche |
 | [Tests](#tests) | Übersicht und Links zu den Testprotokollen |
 | [KI-Nutzung](#ki-nutzung) | Eingesetzte KI pro Komponente |
-| [Projektorganisation](#projektorganisation) | Aufgabenverteilung und Zeitplan |
+| [Projektorganisation](#projektorganisation) | Aufgabenverteilung, Zeitplan, Probleme, Reflexion |
 | [Repo-Struktur](#repo-struktur) | Alle Dateien mit Link |
 | [Quellen](#quellen) | Verwendete Dokumentation |
 
@@ -170,14 +170,14 @@ aws logs tail /aws/lambda/facerecognition-lambda --since 10m
 ## Tests
 
 Der Service wurde am 09.12.2026 mit vier Testfällen geprüft. Jeder Testfall hat ein eigenes Protokoll mit
-Testperson, Zeitpunkt, Screenshot und Fazit. Die Gesamtübersicht steht im [Testprotokoll](docs/testprotokoll.md).
+Testperson, Zeitpunkt, Screenshot und Fazit. Die Gesamtübersicht steht im [Testprotokoll](tests/README.md).
 
 | Nr. | Testfall | Ergebnis | Protokoll |
 |---|---|---|---|
-| 1 | Eine bekannte Person | ✔ bestanden | [Testfall 1](docs/tests/testfall-1.md) |
-| 2 | Mehrere bekannte Personen | ✔ bestanden | [Testfall 2](docs/tests/testfall-2.md) |
-| 3 | Keine bekannte Person | ✔ bestanden | [Testfall 3](docs/tests/testfall-3.md) |
-| 4 | Ungültige Datei | ✔ bestanden | [Testfall 4](docs/tests/testfall-4.md) |
+| 1 | Eine bekannte Person | ✔ bestanden | [Testfall 1](tests/testfall-1.md) |
+| 2 | Mehrere bekannte Personen | ✔ bestanden | [Testfall 2](tests/testfall-2.md) |
+| 3 | Keine bekannte Person | ✔ bestanden | [Testfall 3](tests/testfall-3.md) |
+| 4 | Ungültige Datei | ✔ bestanden | [Testfall 4](tests/testfall-4.md) |
 
 ## KI-Nutzung
 
@@ -198,8 +198,8 @@ Eingesetztes Tool: **Claude Code (Anthropic)** als Programmierassistent im Chat.
 | [`scripts/init.sh`](scripts/init.sh) | Von Claude geschrieben, mit simulierter AWS-CLI geprüft | Im Learner Lab ausgeführt, zweiter Lauf zur Prüfung der Wiederholbarkeit |
 | [`scripts/test.sh`](scripts/test.sh) | Von Claude geschrieben, mit simulierter AWS-CLI geprüft | Mit eigenen Fotos im Learner Lab getestet |
 | [`lambda/index.mjs`](lambda/index.mjs) | Von Claude geschrieben, mit simuliertem SDK geprüft | Im Learner Lab mit Rekognition getestet |
-| Dieses README, [Projektorganisation](docs/aufgabenverteilung.md) | Entwürfe von Claude | Inhalte werden vom Team geprüft und ergänzt |
-| [Testprotokoll](docs/testprotokoll.md) und [Testfälle](docs/tests/testfall-1.md) | Text von Claude aus unseren Screenshots formuliert | Tests selbst durchgeführt, Screenshots selbst gemacht, Ergebnisse geprüft |
+| Dieses README, [Projektorganisation](#projektorganisation) | Entwürfe von Claude | Inhalte werden vom Team geprüft und ergänzt |
+| [Testprotokoll](tests/README.md) und [Testfälle](tests/testfall-1.md) | Text von Claude aus unseren Screenshots formuliert | Tests selbst durchgeführt, Screenshots selbst gemacht, Ergebnisse geprüft |
 
 Bis zum Stand vom 09.12.2026 haben wir am KI-Code noch nichts geändert. Spätere Anpassungen tragen wir hier nach.
 
@@ -213,28 +213,65 @@ Zusätzlich hat Claude bei der Fehlersuche (AWS CLI, Credentials, Git/GitHub) be
 
 ## Projektorganisation
 
-Wer welchen Bereich verantwortet, der Zeitplan und die Reflexion stehen in der
-[Aufgabenverteilung](docs/aufgabenverteilung.md).
+Gruppe **JeJoEn**: Jesse, Johannes, Enes. **Abgabe:** Mittwoch, 23.12.2026, 23:59 Uhr (Link per Teams an die Lehrperson).
+**Projektprüfung:** Mittwoch, 06.01.2027.
 
-| Bereich | Verantwortlich |
+### Aufgabenverteilung
+
+«Verantwortlich» heisst: Die Person testet ihren Bereich im Learner Lab, passt ihn an, committet ihn mit dem
+eigenen GitHub-Account und kann ihn in der Einzelprüfung erklären. Alle drei müssen am Schluss aber **jede**
+Komponente verstehen.
+
+| Bereich | Verantwortlich | Review |
+|---|---|---|
+| Infrastruktur: [`scripts/init.sh`](scripts/init.sh), [`config.env`](config.env) | Johannes | Jesse |
+| Lambda: [`lambda/index.mjs`](lambda/index.mjs) | Jesse | Enes |
+| Test: [`scripts/test.sh`](scripts/test.sh), [`tests/`](tests/README.md) | Enes | Johannes |
+
+| Dokumentation | Verantwortlich |
 |---|---|
-| Infrastruktur ([`init.sh`](scripts/init.sh), [`config.env`](config.env)) | Johannes |
-| Lambda ([`index.mjs`](lambda/index.mjs)) | Jesse |
-| Test ([`test.sh`](scripts/test.sh), [Testprotokoll](docs/testprotokoll.md)) | Enes |
+| Überblick, Architektur, Inbetriebnahme, Konfiguration (dieses README) | Johannes |
+| Verwendung (dieses README), [Testprotokoll](tests/README.md) mit Screenshots | Enes |
+| KI-Nutzung, Projektorganisation (dieses README), Abnahmetest | Jesse |
+
+Den **Abnahmetest** (frischer Lauf nur nach dem README in einem neuen Learner Lab) macht Jesse, weil er nicht
+an den Skripten gearbeitet hat und das README wie die Lehrperson liest.
+
+### Zeitplan
+
+| Phase | Bis | Ziel | Stand |
+|---|---|---|---|
+| Setup | 03.12. | Repo, Rollen, Learner Lab bei allen lauffähig | Repo-Skelett am 09.12. |
+| Technischer Durchstich | 05.12. | `init.sh` legt Buckets, Lambda, Trigger an | `init.sh` am 09.12. erstmals im Learner Lab ausgeführt |
+| Funktion | 10.12. | Lambda und `test.sh` funktionieren | Am 09.12. im Learner Lab getestet (bekannte Person, mehrere Personen, unbekanntes Gesicht) |
+| Härten | 13.12. | Skripte mehrfach ausführbar, Namen konfigurierbar | `init.sh` und `test.sh` am 09.12. mehrfach fehlerfrei ausgeführt, Namen in `config.env` |
+| Tests & Doku | 18.12. | ≥ 3 Testfälle mit Screenshots, Doku komplett | Vier Testfälle am 09.12. dokumentiert, Doku offen für Review |
+| Abnahme | 22.12. | Frischer Testlauf nur nach README, Lücken schliessen | offen |
+| Abgabe | 23.12. | Repo-Link per Teams an die Lehrperson, danach keine Commits mehr | offen |
+
+### Probleme und Lösungen
+
+| Problem | Ursache | Lösung |
+|---|---|---|
+| `ExpiredToken` im Terminal des Learner Labs | Die Zugangsdaten dort waren abgelaufen; das Lab-Terminal hat ausserdem eine veraltete AWS CLI (2.1.11) und Ubuntu 16.04 | Arbeit auf einem eigenen Linux-Client mit aktueller AWS CLI (2.43.5), Credentials aus «AWS Details» in `~/.aws/credentials` |
+| `test.sh`: «Bild nicht gefunden» | Beim Einfügen eines Dateipfads ins Terminal kam ein Fremdzeichen (`~`) dazu | Pfad von Hand eintippen, Bild nach `test-images/` kopieren |
+| Testfotos mit unklarer Lizenz | Die Fotos stammen aus einer Bildersuche | Fotos nicht im Repo, nur Screenshots der Ergebnisse |
+
+### Reflexion
+
+TODO – wird am Ende gemeinsam geschrieben (was lief gut, was nicht, was würden wir anders machen).
 
 ## Repo-Struktur
 
 | Pfad | Inhalt |
 |---|---|
-| [`README.md`](README.md) | Diese Datei: Einstieg, Anleitung, KI-Nutzung |
+| [`README.md`](README.md) | Diese Datei: Einstieg, Anleitung, KI-Nutzung, Projektorganisation |
 | [`config.env`](config.env) | Zentrale Namen und Einstellungen |
 | [`scripts/init.sh`](scripts/init.sh) | Installation (Infrastructure as Code) |
 | [`scripts/test.sh`](scripts/test.sh) | Testskript |
 | [`lambda/index.mjs`](lambda/index.mjs) | Lambda-Code |
-| [`docs/testprotokoll.md`](docs/testprotokoll.md) | Übersicht der Tests, Links zu den Einzelprotokollen |
-| [`docs/tests/`](docs/tests/testfall-1.md) | Ein Protokoll pro Testfall |
-| [`docs/aufgabenverteilung.md`](docs/aufgabenverteilung.md) | Aufgabenverteilung, Zeitplan, Reflexion |
-| `docs/images/` | Screenshots der Tests |
+| [`tests/`](tests/README.md) | Testprotokoll: Übersicht, ein Protokoll pro Testfall, Screenshots |
+| `.gitignore`, `.gitattributes` | Verhindern, dass Zips, Credentials und Testoutput ins Repo kommen, und erzwingen LF-Zeilenenden für die Skripte |
 
 ## Quellen
 
