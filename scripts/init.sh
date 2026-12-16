@@ -2,7 +2,7 @@
 # =============================================================================
 # init.sh – Installation des FaceRecognition-Services (Infrastructure as Code)
 # Autor:  Johannes
-# Datum:  2026-12-09
+# Datum:  2026-12-09, überarbeitet 2026-12-16 (Vereinfachung mit KI-Unterstützung, siehe README)
 # Quellen:
 #   - https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.html
 #   - https://docs.aws.amazon.com/cli/latest/reference/s3api/put-bucket-notification-configuration.html

@@ -8,3 +8,6 @@ output/
 .env
 .aws/
 credentials
+
+# Eigene Testfotos (Urheberrecht unklar, gehören nicht ins Repo)
+test-images/

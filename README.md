@@ -196,6 +196,7 @@ Eingesetztes Tool: **Claude Code (Anthropic)** als Programmierassistent im Chat.
 Änderungen am KI-Code:
 
 - **16.12.2026:** Auf unseren Wunsch hat Claude `init.sh`, `test.sh` und `lambda/index.mjs` vereinfacht, damit wir jede Zeile erklären können (weniger Hilfsfunktionen, einfachere Kommentare, Trigger als lesbares JSON). Das Verhalten ist gleich geblieben. Geprüft mit `shellcheck` und simulierter AWS-CLI bzw. simuliertem SDK. Danach hat Johannes die vereinfachten Skripte im Learner Lab erneut ausgeführt: `init.sh` (Aktualisierung der bestehenden Installation) lief fehlerfrei, `test.sh` lieferte für ein Foto (`CW.jpeg`) ein Ergebnis und meldete bei einer ungültigen Datei den erwarteten Fehler. Die Testfälle im [Testprotokoll](tests/README.md) stammen vom Stand vom 09.12.2026.
+- **16.12.2026:** Auf unseren Wunsch hat Claude zusätzlich den Vorgabewert für das Testbild in `test.sh` entfernt (das Foto muss jetzt als Parameter angegeben werden, passend zur Anleitung), `test-images/` in die `.gitignore` aufgenommen, die Datumsangaben in den Dateikopfzeilen nachgeführt und die Reflexion formuliert.
 
 ### Ohne KI (Team)
 
@@ -239,7 +240,7 @@ an den Skripten gearbeitet hat und das README wie die Lehrperson liest.
 | Technischer Durchstich | 05.12. | `init.sh` legt Buckets, Lambda, Trigger an | `init.sh` am 09.12. erstmals im Learner Lab ausgeführt |
 | Funktion | 10.12. | Lambda und `test.sh` funktionieren | Am 09.12. im Learner Lab getestet (bekannte Person, mehrere Personen, unbekanntes Gesicht) |
 | Härten | 13.12. | Skripte mehrfach ausführbar, Namen konfigurierbar | `init.sh` und `test.sh` am 09.12. mehrfach fehlerfrei ausgeführt, Namen in `config.env` |
-| Tests & Doku | 18.12. | ≥ 3 Testfälle mit Screenshots, Doku komplett | Vier Testfälle am 09.12. dokumentiert, Doku offen für Review |
+| Tests & Doku | 18.12. | ≥ 3 Testfälle mit Screenshots, Doku komplett | Vier Testfälle am 09.12. dokumentiert, Doku und Reflexion am 16.12. geschrieben |
 | Abnahme | 22.12. | Frischer Testlauf nur nach README, Lücken schliessen | offen |
 | Abgabe | 23.12. | Repo-Link per Teams an die Lehrperson, danach keine Commits mehr | offen |
 

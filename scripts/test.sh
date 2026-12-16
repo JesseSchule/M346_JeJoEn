@@ -2,14 +2,14 @@
 # =============================================================================
 # test.sh – Testet den FaceRecognition-Service
 # Autor:  Enes
-# Datum:  2026-12-09
+# Datum:  2026-12-09, überarbeitet 2026-12-16 (Vereinfachung mit KI-Unterstützung, siehe README)
 # Quellen:
 #   - https://docs.aws.amazon.com/cli/latest/reference/s3/cp.html
 #   - https://docs.aws.amazon.com/cli/latest/reference/s3api/head-object.html
 #   - https://jqlang.github.io/jq/manual/
 #
-# Aufruf: ./scripts/test.sh [bild.jpg]
-#         (ohne Parameter wird test-images/beispiel.jpg verwendet)
+# Aufruf: ./scripts/test.sh <bild.jpg>
+#         (Pfad zu einem eigenen Foto; .jpg, .jpeg oder .png)
 #
 # Ablauf: Bild in den In-Bucket hochladen, warten bis die Lambda das Ergebnis
 #         (<bildname>.json) im Out-Bucket abgelegt hat, JSON nach output/
@@ -40,8 +40,9 @@ fehler() {
 # -----------------------------------------------------------------------------
 # 1. Eingaben prüfen
 # -----------------------------------------------------------------------------
-# Das Bild ist der 1. Parameter; ohne Parameter nehmen wir das Beispielbild.
-IMAGE="${1:-test-images/beispiel.jpg}"
+# Das Bild ist der 1. Parameter und muss angegeben werden.
+IMAGE="${1:-}"
+[ -n "$IMAGE" ] || fehler "Kein Bild angegeben. Aufruf: ./scripts/test.sh <bild.jpg>"
 
 for tool in aws jq; do
   command -v "$tool" >/dev/null 2>&1 || fehler "'$tool' ist nicht installiert."
