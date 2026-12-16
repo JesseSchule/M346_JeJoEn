@@ -65,7 +65,58 @@ Die Pfeile zeigen den Datenfluss, die Zahlen die Reihenfolge.
   `~/.aws/credentials` (sie laufen nach ca. 4 Stunden ab und gehören **nie** ins Repo)
 - Region `us-east-1` (in `~/.aws/config` oder über [`config.env`](config.env))
 
-Zugang prüfen:
+#### Programme installieren
+
+Auf Ubuntu/Debian die benötigten Programme installieren (`nano` ist der Texteditor, den wir unten verwenden):
+
+```bash
+sudo apt update && sudo apt install -y git zip unzip jq nano curl
+```
+
+AWS CLI v2 installieren (offizielle Anleitung: [AWS CLI installieren](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)):
+
+```bash
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+```
+
+```bash
+unzip awscliv2.zip && sudo ./aws/install
+```
+
+Kontrolle (die Versionsnummer wird angezeigt):
+
+```bash
+aws --version
+```
+
+#### Credentials und Region eintragen
+
+Die AWS CLI braucht die Zugangsdaten des Learner Labs. Sie werden in der Datei `~/.aws/credentials` abgelegt:
+
+1. Im Learner Lab auf **Start Lab** klicken und warten, bis der Punkt neben «AWS» grün ist.
+2. Auf **AWS Details** klicken, bei «AWS CLI» auf **Show** klicken und den ganzen Text kopieren
+   (er beginnt mit `[default]` und enthält `aws_access_key_id`, `aws_secret_access_key` und `aws_session_token`).
+3. Ordner anlegen und die Datei mit `nano` öffnen:
+
+```bash
+mkdir -p ~/.aws
+```
+
+```bash
+nano ~/.aws/credentials
+```
+
+4. Den kopierten Text einfügen (im Terminal meist **Strg+Shift+V**), mit **Strg+O** und **Enter** speichern und mit **Strg+X** beenden.
+5. Genauso die Region eintragen: `nano ~/.aws/config` öffnen, diese zwei Zeilen einfügen, speichern und beenden:
+
+```ini
+[default]
+region = us-east-1
+```
+
+Die Credentials laufen nach ca. 4 Stunden ab. Danach den Vorgang ab Schritt 2 wiederholen und den alten Text ersetzen.
+
+Zugang prüfen (es erscheinen die Account-ID und die Rolle, kein Fehler):
 
 ```bash
 aws sts get-caller-identity
@@ -222,6 +273,7 @@ Eingesetztes Tool: **Claude Code (Anthropic)** als Programmierassistent im Chat.
 
 - **16.12.2026:** Auf unseren Wunsch hat Claude `init.sh`, `test.sh` und `lambda/index.mjs` vereinfacht, damit wir jede Zeile erklären können (weniger Hilfsfunktionen, einfachere Kommentare, Trigger als lesbares JSON). Das Verhalten ist gleich geblieben. Geprüft mit `shellcheck` und simulierter AWS-CLI bzw. simuliertem SDK. Danach hat Johannes die vereinfachten Skripte im Learner Lab erneut ausgeführt: `init.sh` (Aktualisierung der bestehenden Installation) lief fehlerfrei, `test.sh` lieferte für ein Foto (`CW.jpeg`) ein Ergebnis und meldete bei einer ungültigen Datei den erwarteten Fehler. Die Screenshots im [Testprotokoll](tests/README.md) stammen vom 09.12.2026. Die Testfälle wurden mit den vereinfachten Skripten wiederholt und lieferten dasselbe Ergebnis.
 - **16.12.2026:** Auf unseren Wunsch hat Claude zusätzlich den Vorgabewert für das Testbild in `test.sh` entfernt (das Foto muss jetzt als Parameter angegeben werden, passend zur Anleitung), `test-images/` in die `.gitignore` aufgenommen, die Datumsangaben in den Dateikopfzeilen nachgeführt und die Reflexion formuliert.
+- **16.12.2026:** Auf unseren Wunsch hat Claude die Anleitung ergänzt: Installation der Programme, Eintragen der Learner-Lab-Credentials mit `nano` und Region.
 
 ### Ohne KI (Team)
 
