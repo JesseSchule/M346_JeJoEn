@@ -1,16 +1,26 @@
 # KI-Nutzung
 
-Transparente Deklaration der eingesetzten KI-Tools pro Komponente.
-Die Spalte «Selbst angepasst» wird von der jeweils verantwortlichen Person ausgefüllt.
+Eingesetztes Tool: **Claude Code (Anthropic)** als Programmierassistent im Chat.
+Die KI hat den Code und die Dokumentationsentwürfe geschrieben. Einrichtung, Ausführung,
+Tests und Entscheidungen im Learner Lab hat das Team selbst gemacht.
 
-| Komponente | KI-Tool | Wofür | Umfang | Selbst angepasst |
-|---|---|---|---|---|
-| Repo-Skelett (`.gitignore`, `.gitattributes`, Ordnerstruktur) | Claude Code (Anthropic) | Grundstruktur anlegen | Vollständig erzeugt | TODO |
-| `config.env` | Claude Code (Anthropic) | Skelett mit Variablennamen | Skelett erzeugt | TODO |
-| `scripts/init.sh` | Claude Code (Anthropic) | Skript für Buckets, Lambda, Berechtigung und Trigger geschrieben und kommentiert | Vollständig erzeugt, mit simulierter AWS-CLI geprüft | TODO (auf dem Learner Lab testen und Änderungen eintragen) |
-| `scripts/test.sh` | Claude Code (Anthropic) | Skript für Upload, Warten, Download und Auswertung mit jq geschrieben und kommentiert | Vollständig erzeugt, mit simulierter AWS-CLI geprüft | TODO (im Learner Lab testen und Änderungen eintragen) |
-| `lambda/index.mjs` | Claude Code (Anthropic) | Lambda mit Rekognition-Aufruf, JSON-Ausgabe und Fehlerbehandlung geschrieben und kommentiert | Vollständig erzeugt, mit simuliertem SDK geprüft | TODO (im Learner Lab testen und Änderungen eintragen) |
-| `README.md` | Claude Code (Anthropic) | Dokumentation mit Architektur, Inbetriebnahme, Verwendung | Entwurf erzeugt | TODO |
-| `docs/aufgabenverteilung.md`, `docs/testprotokoll.md` | Claude Code (Anthropic) | Vorlagen | Vorlagen erzeugt, Inhalt (Tests, Reflexion) folgt von uns | TODO |
+## Pro Komponente
 
-Weitere KI-Nutzung wird hier laufend ergänzt.
+| Komponente | Umfang der KI | Eigener Beitrag des Teams |
+|---|---|---|
+| `config.env`, `.gitignore`, `.gitattributes`, Repo-Struktur | Von Claude erstellt | Struktur nach unserem Projektplan; Runtime `nodejs22.x` im Learner Lab geprüft |
+| `scripts/init.sh` | Von Claude geschrieben, mit simulierter AWS-CLI geprüft | Im Learner Lab ausgeführt, zweiter Lauf zur Prüfung der Wiederholbarkeit |
+| `scripts/test.sh` | Von Claude geschrieben, mit simulierter AWS-CLI geprüft | Mit eigenen Fotos im Learner Lab getestet |
+| `lambda/index.mjs` | Von Claude geschrieben, mit simuliertem SDK geprüft | Im Learner Lab mit Rekognition getestet |
+| `README.md`, `docs/` | Entwürfe von Claude | Inhalte werden vom Team geprüft und ergänzt |
+
+Bis zum Stand vom 09.12.2026 haben wir am KI-Code noch nichts geändert. Spätere Anpassungen tragen wir
+hier nach.
+
+## Ohne KI (Team)
+
+- AWS Learner Lab starten, AWS CLI und Credentials auf den eigenen Rechnern einrichten
+- Testfälle auswählen und im Learner Lab durchführen (Screenshots und Testprotokoll folgen)
+- GitHub-Verwaltung, Commits mit den eigenen Konten
+
+Zusätzlich hat Claude bei der Fehlersuche (AWS CLI, Credentials, Git/GitHub) beraten. Die Befehle wurden von uns ausgeführt.
