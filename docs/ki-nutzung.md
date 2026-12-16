@@ -1,8 +1,13 @@
 # KI-Nutzung
 
 Eingesetztes Tool: **Claude Code (Anthropic)** als Programmierassistent im Chat.
-Die KI hat den Code und die Dokumentationsentwürfe geschrieben. Einrichtung, Ausführung,
-Tests und Entscheidungen im Learner Lab hat das Team selbst gemacht.
+
+## Rollen
+
+| Wer | Aufgaben |
+|---|---|
+| **KI (Claude Code)** | Code-Entwürfe für `init.sh`, `test.sh` und die Lambda, Entwürfe für die Dokumentation, Beratung bei der Fehlersuche |
+| **Team** | Projektplan, Einrichtung und Betrieb im Learner Lab, Durchführung und Bewertung der Tests, Git-Verwaltung, Verantwortung für das Ergebnis |
 
 ## Pro Komponente
 
