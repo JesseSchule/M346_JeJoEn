@@ -262,7 +262,7 @@ Komponente verstehen.
 | Funktion | 10.12. | Lambda und `test.sh` funktionieren | Am 09.12. im Learner Lab getestet (bekannte Person, mehrere Personen, unbekanntes Gesicht) |
 | Härten | 13.12. | Skripte mehrfach ausführbar, Namen konfigurierbar | `init.sh` und `test.sh` am 09.12. mehrfach fehlerfrei ausgeführt, Namen in `config.env` |
 | Tests & Doku | 18.12. | ≥ 3 Testfälle mit Screenshots, Doku komplett | Vier Testfälle am 09.12. dokumentiert, Doku und Reflexion am 16.12. geschrieben |
-| Abgabe | 23.12. | Repo-Link per Teams an die Lehrperson, danach keine Commits mehr | Link bis 23.12., 23:59 Uhr per Teams; Lehrperson `frm1971` wird als Collaborator eingeladen |
+| Abgabe | 23.12. | Repo-Link per Teams an die Lehrperson, danach keine Commits mehr | Link bis 23.12., 23:59 Uhr per Teams; Lehrperson `frm1971` ist als Collaborator eingeladen |
 
 ### Probleme und Lösungen
 
