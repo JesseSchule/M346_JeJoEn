@@ -1,12 +1,10 @@
-# Abhängigkeiten und Build-Artefakte
-node_modules/
+# Zip-Dateien der Lambda (werden von init.sh nur temporär erzeugt)
 *.zip
 
-# Lokale Konfiguration, Test-Output, Credentials (niemals committen!)
-.env
+# Testergebnisse, die test.sh nach output/ herunterlädt
 output/
+
+# Zugangsdaten und lokale Konfiguration (niemals committen!)
+.env
 .aws/
 credentials
-
-# Betriebssystem
-.DS_Store

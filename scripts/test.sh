@@ -29,8 +29,8 @@ export AWS_DEFAULT_REGION="$AWS_REGION"
 export AWS_PAGER=""
 
 # Maximale Wartezeit auf das Ergebnis (Sekunden) und Abstand der Abfragen
-TIMEOUT=${TIMEOUT:-90}
-INTERVALL=${INTERVALL:-3}
+TIMEOUT=90
+INTERVALL=3
 
 fehler() {
   echo "FEHLER: $*" >&2
