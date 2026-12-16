@@ -11,7 +11,7 @@
 
 ## Ausgangslage
 
-Service ist installiert. Testfoto `zweite-person.jpg` zeigt eine Person, die Rekognition nicht als bekannte Persönlichkeit erkennt.
+Service ist installiert. Die Testdatei `zweite-person.jpg` ist ein Foto einer Person, die Rekognition nicht als bekannte Persönlichkeit erkennt. Das Foto liegt aus Urheberrechtsgründen nicht im Repo.
 
 ## Erwartetes Resultat
 

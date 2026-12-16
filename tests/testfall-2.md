@@ -11,7 +11,7 @@
 
 ## Ausgangslage
 
-Service ist installiert. Testfoto `mehrere-personen.jpg` zeigt mehrere bekannte Personen.
+Service ist installiert. Die Testdatei `mehrere-personen.jpg` ist ein Foto mit mehreren bekannten Personen (erkannt werden Tom Holland, Zendaya und eine dritte Person, siehe unten). Das Foto liegt aus Urheberrechtsgründen nicht im Repo.
 
 ## Erwartetes Resultat
 

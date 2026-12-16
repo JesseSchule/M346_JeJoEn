@@ -11,7 +11,7 @@
 
 ## Ausgangslage
 
-Service ist installiert. Testfoto `beispiel.jpg` zeigt eine bekannte Person (Porträtfoto).
+Service ist installiert. Die Testdatei `beispiel.jpg` ist ein Porträtfoto von Donald Trump (der Dateiname ist wie im Screenshot, das Foto liegt aus Urheberrechtsgründen nicht im Repo).
 
 ## Erwartetes Resultat
 
