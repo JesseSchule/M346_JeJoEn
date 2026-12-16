@@ -27,7 +27,7 @@ Leeres Ergebnis ohne Absturz, `test.sh` meldet, dass keine bekannte Person erkan
 
 ## Fazit
 
-Bestanden. Das Fehlen eines Treffers führt zu keinem Fehler, das Gesicht wird als unbekannt gezählt. Massnahmen sind nicht nötig.
+Bestanden. Das Fehlen eines Treffers führt zu keinem Fehler, das Gesicht wird als unbekannt gezählt. Massnahmen am Service sind nicht nötig. **Empfehlung:** Rekognition erkennt nur bekannte Persönlichkeiten. Wird eine Person erwartet, aber nicht erkannt, zuerst ein Foto mit besserer Auflösung und frontalem Gesicht probieren, bevor man den Service verdächtigt.
 
 ---
 

@@ -36,6 +36,8 @@ mehrfach hintereinander mit verschiedenen Bildern verwendet.
 Nach der Vereinfachung der Skripte am 16.12.2026 wurden alle vier Testfälle wiederholt und lieferten dasselbe Ergebnis.
 Die Screenshots stammen vom ersten Testlauf am 09.12.2026.
 
+**Empfehlungen aus den Tests:** Treffer mit tiefer MatchConfidence (z. B. unter 90 %) von Hand prüfen (Testfall 2). Für Vorführungen frontale Fotos in guter Auflösung verwenden (Testfälle 1 und 3). Eine Dateiprüfung vor dem Upload ist möglich, aber nicht nötig (Testfall 4).
+
 ---
 
 [← README](../README.md) · [Testfall 1 →](testfall-1.md)

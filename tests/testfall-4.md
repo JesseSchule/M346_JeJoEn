@@ -27,7 +27,7 @@ Die Lambda meldet den Fehler, `test.sh` zeigt eine verständliche Fehlermeldung 
 
 ## Fazit
 
-Bestanden. Die Fehlerbehandlung der Lambda funktioniert: Der Fehler landet als JSON im Out-Bucket, `test.sh` zeigt ihn an. Massnahmen sind nicht nötig.
+Bestanden. Die Fehlerbehandlung der Lambda funktioniert: Der Fehler landet als JSON im Out-Bucket, `test.sh` zeigt ihn an. Massnahmen sind nicht nötig. **Empfehlung:** `test.sh` prüft nur die Endung, nicht den Inhalt der Datei. Eine zusätzliche Prüfung vor dem Upload (z. B. mit `file --mime-type`) wäre möglich. Wir haben bewusst darauf verzichtet, damit die Fehlerbehandlung der Lambda getestet werden kann.
 
 ---
 

@@ -27,7 +27,7 @@ Erkannt wird **Donald Trump** mit **100 %** MatchConfidence, unbekannte Gesichte
 
 ## Fazit
 
-Bestanden. Der gesamte Ablauf (Upload, Trigger, Rekognition, JSON, Ausgabe) funktioniert. Massnahmen sind nicht nötig.
+Bestanden. Der gesamte Ablauf (Upload, Trigger, Rekognition, JSON, Ausgabe) funktioniert. Massnahmen am Service sind nicht nötig. **Empfehlung:** Für Vorführungen ein Foto mit klar erkennbarem, frontalem Gesicht verwenden. Die MatchConfidence ist ein Hinweis von Rekognition, kein Beweis.
 
 ---
 

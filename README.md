@@ -59,7 +59,8 @@ Die Pfeile zeigen den Datenfluss, die Zahlen die Reihenfolge.
 
 ### Voraussetzungen
 
-- Linux-Client (z. B. Ubuntu) mit AWS CLI v2, `zip`, `jq` und `git`
+- Linux-Client (z. B. Ubuntu) mit AWS CLI v2, `zip`, `jq` und `git`. Getestet mit AWS CLI 2.43.5; ältere Versionen
+  (z. B. 2.1.11 im Terminal des Learner Labs) haben wir nicht getestet
 - Gestartetes AWS Learner Lab. Die Credentials aus «AWS Details → AWS CLI → Show» stehen in
   `~/.aws/credentials` (sie laufen nach ca. 4 Stunden ab und gehören **nie** ins Repo)
 - Region `us-east-1` (in `~/.aws/config` oder über [`config.env`](config.env))
