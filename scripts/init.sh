@@ -14,91 +14,91 @@
 #         erkannt und aktualisiert, nichts wird doppelt angelegt.
 # Aufruf: ./scripts/init.sh
 # =============================================================================
+
+# Bei jedem Fehler sofort abbrechen (-e), nicht gesetzte Variablen als Fehler
+# behandeln (-u) und Fehler in Pipes nicht verschlucken (pipefail).
 set -euo pipefail
 
-# In das Repo-Hauptverzeichnis wechseln, egal von wo das Skript gestartet wird
+# In das Hauptverzeichnis des Repos wechseln, egal von wo das Skript startet.
 cd "$(dirname "$0")/.."
 
-# Zentrale Konfiguration einlesen (Region, Bucket-Prefixe, Lambda-Name, ...)
+# Einstellungen aus config.env laden (Region, Namen, ...).
 # shellcheck source=/dev/null
 source ./config.env
 
-# Region für alle folgenden aws-Befehle festlegen; Pager ausschalten, damit
-# die CLI im Skript nie auf eine Tastatureingabe wartet.
+# Region für alle aws-Befehle setzen. Der Pager wird abgeschaltet, damit die
+# aws-CLI im Skript nie auf eine Tastatureingabe wartet.
 export AWS_DEFAULT_REGION="$AWS_REGION"
 export AWS_PAGER=""
 
-# Kleine Hilfsfunktion für Fehlermeldungen
-fehler() {
-  echo "FEHLER: $*" >&2
-  exit 1
-}
-
 # -----------------------------------------------------------------------------
-# 0. Voraussetzungen prüfen
+# 0. Prüfen, ob die nötigen Programme installiert sind
 # -----------------------------------------------------------------------------
 for tool in aws zip; do
-  command -v "$tool" >/dev/null 2>&1 || fehler "'$tool' ist nicht installiert."
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    echo "FEHLER: '$tool' ist nicht installiert." >&2
+    exit 1
+  fi
 done
 
 # -----------------------------------------------------------------------------
-# 1. Account-ID ermitteln und daraus alle Namen ableiten
+# 1. Account-ID holen und daraus alle Namen bauen
 # -----------------------------------------------------------------------------
 echo "==> Prüfe AWS-Zugang ..."
-ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)" \
-  || fehler "Kein AWS-Zugang. Credentials in ~/.aws/credentials aktuell? (Learner Lab gestartet?)"
+if ! ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text); then
+  echo "FEHLER: Kein AWS-Zugang. Credentials in ~/.aws/credentials aktuell? (Learner Lab gestartet?)" >&2
+  exit 1
+fi
 
-# Bucket-Namen sind weltweit eindeutig -> Account-ID als Suffix
+# Bucket-Namen müssen weltweit eindeutig sein -> Account-ID hinten anhängen.
 IN_BUCKET="${IN_BUCKET_PREFIX}-${ACCOUNT_ID}"
 OUT_BUCKET="${OUT_BUCKET_PREFIX}-${ACCOUNT_ID}"
 
-# Im Learner Lab dürfen wir keine eigenen IAM-Rollen erstellen -> LabRole nutzen
+# Im Learner Lab dürfen wir keine eigene IAM-Rolle erstellen -> vorhandene LabRole.
 LAB_ROLE_ARN="arn:aws:iam::${ACCOUNT_ID}:role/${LAB_ROLE_NAME}"
 LAMBDA_ARN="arn:aws:lambda:${AWS_REGION}:${ACCOUNT_ID}:function:${LAMBDA_NAME}"
 
 # -----------------------------------------------------------------------------
-# 2. Buckets erstellen (nur wenn sie noch nicht existieren)
+# 2. Die beiden Buckets erstellen (nur, wenn es sie noch nicht gibt)
 # -----------------------------------------------------------------------------
-erstelle_bucket() {
-  local bucket="$1"
-  if aws s3api head-bucket --bucket "$bucket" 2>/dev/null; then
-    echo "    Bucket '$bucket' existiert bereits - übersprungen."
-    return
-  fi
-  echo "    Erstelle Bucket '$bucket' ..."
-  if [ "$AWS_REGION" = "us-east-1" ]; then
-    # us-east-1 darf KEINE LocationConstraint angeben
-    aws s3api create-bucket --bucket "$bucket" >/dev/null
-  else
-    aws s3api create-bucket --bucket "$bucket" \
-      --create-bucket-configuration "LocationConstraint=${AWS_REGION}" >/dev/null
-  fi
-  aws s3api wait bucket-exists --bucket "$bucket"
-}
-
 echo "==> Buckets ..."
-erstelle_bucket "$IN_BUCKET"
-erstelle_bucket "$OUT_BUCKET"
+for BUCKET in "$IN_BUCKET" "$OUT_BUCKET"; do
+  if aws s3api head-bucket --bucket "$BUCKET" 2>/dev/null; then
+    echo "    Bucket '$BUCKET' existiert bereits - übersprungen."
+  else
+    echo "    Erstelle Bucket '$BUCKET' ..."
+    if [ "$AWS_REGION" = "us-east-1" ]; then
+      # In us-east-1 darf KEINE LocationConstraint angegeben werden.
+      aws s3api create-bucket --bucket "$BUCKET" >/dev/null
+    else
+      aws s3api create-bucket --bucket "$BUCKET" \
+        --create-bucket-configuration "LocationConstraint=${AWS_REGION}" >/dev/null
+    fi
+    # Warten, bis der Bucket wirklich bereit ist.
+    aws s3api wait bucket-exists --bucket "$BUCKET"
+  fi
+done
 
 # -----------------------------------------------------------------------------
-# 3. Lambda-Code als ZIP verpacken (in einem Temp-Ordner, nicht im Repo)
+# 3. Lambda-Code in eine ZIP-Datei packen (in einem Temp-Ordner, nicht im Repo)
 # -----------------------------------------------------------------------------
-TMP_DIR="$(mktemp -d)"
-trap 'rm -rf "$TMP_DIR"' EXIT          # Temp-Ordner beim Beenden immer aufräumen
+TMP_DIR=$(mktemp -d)
+trap 'rm -rf "$TMP_DIR"' EXIT   # Temp-Ordner am Ende immer wieder löschen
 ZIP_FILE="${TMP_DIR}/function.zip"
 (cd lambda && zip -q "$ZIP_FILE" index.mjs)
 
 # -----------------------------------------------------------------------------
-# 4. Lambda-Funktion erstellen bzw. aktualisieren
-#    Der Out-Bucket-Name wird als Umgebungsvariable OUT_BUCKET an die Lambda
-#    übergeben, damit der Code ihn nicht fest eingetragen haben muss.
+# 4. Lambda-Funktion erstellen oder (falls vorhanden) aktualisieren.
+#    Den Namen des Out-Buckets bekommt die Funktion als Umgebungsvariable
+#    OUT_BUCKET, damit er nicht fest im Code stehen muss.
 # -----------------------------------------------------------------------------
 echo "==> Lambda-Funktion ..."
 if aws lambda get-function --function-name "$LAMBDA_NAME" >/dev/null 2>&1; then
+  # Funktion gibt es schon -> Code und Einstellungen aktualisieren.
   echo "    Funktion '$LAMBDA_NAME' existiert - aktualisiere Code und Konfiguration."
   aws lambda update-function-code --function-name "$LAMBDA_NAME" \
     --zip-file "fileb://${ZIP_FILE}" >/dev/null
-  # Warten, bis das Code-Update fertig ist (sonst Konflikt beim nächsten Befehl)
+  # Nach jedem Update warten, sonst gibt der nächste Befehl einen Konflikt.
   aws lambda wait function-updated-v2 --function-name "$LAMBDA_NAME"
   aws lambda update-function-configuration --function-name "$LAMBDA_NAME" \
     --runtime "$LAMBDA_RUNTIME" --handler "$LAMBDA_HANDLER" --role "$LAB_ROLE_ARN" \
@@ -106,20 +106,22 @@ if aws lambda get-function --function-name "$LAMBDA_NAME" >/dev/null 2>&1; then
     --environment "Variables={OUT_BUCKET=${OUT_BUCKET}}" >/dev/null
   aws lambda wait function-updated-v2 --function-name "$LAMBDA_NAME"
 else
+  # Funktion gibt es noch nicht -> neu erstellen.
   echo "    Erstelle Funktion '$LAMBDA_NAME' ..."
   aws lambda create-function --function-name "$LAMBDA_NAME" \
     --runtime "$LAMBDA_RUNTIME" --handler "$LAMBDA_HANDLER" --role "$LAB_ROLE_ARN" \
     --timeout 30 --memory-size 256 \
     --environment "Variables={OUT_BUCKET=${OUT_BUCKET}}" \
     --zip-file "fileb://${ZIP_FILE}" >/dev/null
-  # Warten, bis die Funktion den Status "Active" hat
+  # Warten, bis die Funktion bereit ist (Status "Active").
   aws lambda wait function-active-v2 --function-name "$LAMBDA_NAME"
 fi
 
 # -----------------------------------------------------------------------------
-# 5. Berechtigung: S3 (In-Bucket) darf die Lambda aufrufen.
-#    Muss VOR dem Trigger gesetzt werden. Eine alte Berechtigung mit gleicher
-#    Statement-ID wird zuerst entfernt, damit sie nie doppelt existiert.
+# 5. Erlaubnis: Der In-Bucket darf die Lambda-Funktion aufrufen.
+#    Das muss VOR dem Trigger (Schritt 6) passieren. Eine alte Erlaubnis mit
+#    derselben Id wird zuerst gelöscht ("|| true": kein Fehler, falls es noch
+#    keine gibt), damit sie nie doppelt vorhanden ist.
 # -----------------------------------------------------------------------------
 echo "==> Berechtigung S3 -> Lambda ..."
 aws lambda remove-permission --function-name "$LAMBDA_NAME" \
@@ -132,23 +134,43 @@ aws lambda add-permission --function-name "$LAMBDA_NAME" \
   --source-account "$ACCOUNT_ID" >/dev/null
 
 # -----------------------------------------------------------------------------
-# 6. S3-Trigger auf dem In-Bucket: bei jedem neuen .jpg/.jpeg/.png die Lambda
-#    starten. Pro Endung ist eine eigene Regel nötig (S3 erlaubt pro Regel nur
-#    einen Suffix-Filter). Der Befehl ersetzt die ganze Konfiguration und ist
-#    deshalb beliebig oft ausführbar.
+# 6. Trigger: Wird im In-Bucket eine neue .jpg-, .jpeg- oder .png-Datei
+#    abgelegt, startet S3 die Lambda-Funktion. Für jede Endung gibt es eine
+#    eigene Regel (pro Regel ist nur ein Suffix-Filter möglich).
+#    Der Befehl ersetzt immer die komplette Trigger-Konfiguration und kann
+#    deshalb beliebig oft ausgeführt werden.
 # -----------------------------------------------------------------------------
 echo "==> S3-Trigger ..."
-trigger_regel() {
-  # $1 = Id der Regel, $2 = Dateiendung
-  printf '{"Id":"%s","LambdaFunctionArn":"%s","Events":["s3:ObjectCreated:*"],"Filter":{"Key":{"FilterRules":[{"Name":"suffix","Value":"%s"}]}}}' \
-    "$1" "$LAMBDA_ARN" "$2"
+NOTIFICATION=$(cat <<EOF
+{
+  "LambdaFunctionConfigurations": [
+    {
+      "Id": "trigger-jpg",
+      "LambdaFunctionArn": "${LAMBDA_ARN}",
+      "Events": ["s3:ObjectCreated:*"],
+      "Filter": {"Key": {"FilterRules": [{"Name": "suffix", "Value": ".jpg"}]}}
+    },
+    {
+      "Id": "trigger-jpeg",
+      "LambdaFunctionArn": "${LAMBDA_ARN}",
+      "Events": ["s3:ObjectCreated:*"],
+      "Filter": {"Key": {"FilterRules": [{"Name": "suffix", "Value": ".jpeg"}]}}
+    },
+    {
+      "Id": "trigger-png",
+      "LambdaFunctionArn": "${LAMBDA_ARN}",
+      "Events": ["s3:ObjectCreated:*"],
+      "Filter": {"Key": {"FilterRules": [{"Name": "suffix", "Value": ".png"}]}}
+    }
+  ]
 }
-NOTIFICATION="{\"LambdaFunctionConfigurations\":[$(trigger_regel trigger-jpg .jpg),$(trigger_regel trigger-jpeg .jpeg),$(trigger_regel trigger-png .png)]}"
+EOF
+)
 aws s3api put-bucket-notification-configuration --bucket "$IN_BUCKET" \
   --notification-configuration "$NOTIFICATION"
 
 # -----------------------------------------------------------------------------
-# 7. Namen aller Komponenten ausgeben
+# 7. Zum Schluss alle Namen ausgeben
 # -----------------------------------------------------------------------------
 echo
 echo "=============================================================="

@@ -8,16 +8,16 @@
 //   - https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/rekognition/
 //   - https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.html
 //
-// Ablauf: Ein Upload im In-Bucket löst diese Funktion aus. Sie lässt das Bild
+// Ablauf: Ein Upload im In-Bucket startet diese Funktion. Sie lässt das Bild
 // von Amazon Rekognition auswerten (RecognizeCelebrities), speichert die
-// vollständige Antwort als JSON im Out-Bucket und schreibt Name und
+// komplette Antwort als JSON im Out-Bucket und schreibt Name und
 // MatchConfidence jeder erkannten Person ins Log (CloudWatch).
 //
-// Das AWS SDK v3 ist in der Node.js-Runtime von Lambda bereits enthalten,
+// Das AWS SDK v3 ist in der Node.js-Runtime von Lambda schon enthalten,
 // deshalb braucht es weder npm install noch eine package.json.
 //
 // WICHTIG: Es wird NUR in den Out-Bucket geschrieben, nie in den In-Bucket.
-// Sonst würde jedes Ergebnis die Funktion erneut auslösen (Endlosschleife).
+// Sonst würde jedes Ergebnis die Funktion wieder starten (Endlosschleife).
 // =============================================================================
 
 import {
@@ -26,20 +26,17 @@ import {
 } from "@aws-sdk/client-rekognition";
 import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
 
-// Clients einmal ausserhalb des Handlers erstellen: Bei mehreren Aufrufen
-// auf derselben Instanz werden sie wiederverwendet (schneller).
-// Region und Zugangsdaten kommen automatisch aus der Lambda-Umgebung (LabRole).
+// Die Clients werden einmal ausserhalb des Handlers erstellt, so werden sie
+// bei mehreren Aufrufen wiederverwendet. Region und Zugangsdaten kommen
+// automatisch von Lambda (über die LabRole).
 const rekognition = new RekognitionClient({});
 const s3 = new S3Client({});
 
-// Name des Out-Buckets; wird von init.sh als Umgebungsvariable gesetzt.
+// Name des Out-Buckets. init.sh setzt ihn als Umgebungsvariable.
 const OUT_BUCKET = process.env.OUT_BUCKET;
 
-/**
- * Speichert ein Objekt als JSON-Datei im Out-Bucket.
- * @param {string} key  Dateiname im Out-Bucket
- * @param {object} data Inhalt, der als JSON gespeichert wird
- */
+// Speichert Daten als JSON-Datei im Out-Bucket.
+// key = Dateiname, data = Inhalt (wird in Text umgewandelt).
 async function schreibeJson(key, data) {
   await s3.send(
     new PutObjectCommand({
@@ -51,17 +48,19 @@ async function schreibeJson(key, data) {
   );
 }
 
+// Der Handler wird von Lambda bei jedem Upload aufgerufen.
+// "event" enthält die Infos von S3 (welcher Bucket, welche Datei).
 export const handler = async (event) => {
   if (!OUT_BUCKET) {
     throw new Error("Umgebungsvariable OUT_BUCKET ist nicht gesetzt.");
   }
 
-  // Ein S3-Event kann mehrere Einträge (Records) enthalten; meistens ist es einer.
-  for (const record of event.Records ?? []) {
+  // Ein Event kann mehrere Einträge (Records) haben, meistens ist es nur einer.
+  for (const record of event.Records) {
     const inBucket = record.s3.bucket.name;
 
-    // Der Key im Event ist URL-codiert: Leerzeichen werden zu "+", Sonderzeichen
-    // zu %XX. Ohne Decodieren würde Rekognition Dateien mit Leerzeichen nicht finden.
+    // Der Dateiname im Event ist URL-codiert: Leerzeichen sind "+", Sonderzeichen
+    // sind %XX. Ohne Decodieren würde Rekognition solche Dateien nicht finden.
     const key = decodeURIComponent(record.s3.object.key.replace(/\+/g, " "));
 
     // Sicherheitsnetz gegen die Endlosschleife (siehe Kopfkommentar).
@@ -69,7 +68,7 @@ export const handler = async (event) => {
       throw new Error("Out-Bucket und In-Bucket sind identisch - abgebrochen.");
     }
 
-    // Name der Ergebnisdatei: <Bildname inkl. Endung>.json, z. B. foto.jpg.json
+    // Name der Ergebnisdatei: Bildname inkl. Endung + ".json", z. B. foto.jpg.json
     const resultKey = `${key}.json`;
     console.log(`Verarbeite Bild: s3://${inBucket}/${key}`);
 
@@ -81,25 +80,24 @@ export const handler = async (event) => {
         })
       );
 
-      // Name + MatchConfidence jeder erkannten Person ins Log schreiben.
-      const faces = result.CelebrityFaces ?? [];
-      if (faces.length === 0) {
+      // Name und MatchConfidence jeder erkannten Person ins Log schreiben.
+      if (result.CelebrityFaces.length === 0) {
         console.log("Keine bekannte Person erkannt.");
       }
-      for (const face of faces) {
+      for (const face of result.CelebrityFaces) {
         console.log(
           `Erkannt: ${face.Name} (MatchConfidence: ${face.MatchConfidence.toFixed(2)} %)`
         );
       }
 
-      // Vollständige Rekognition-Antwort als JSON im Out-Bucket ablegen.
+      // Die komplette Antwort von Rekognition als JSON im Out-Bucket speichern.
       await schreibeJson(resultKey, result);
       console.log(`Ergebnis gespeichert: s3://${OUT_BUCKET}/${resultKey}`);
     } catch (err) {
-      // Fehler (z. B. ungültiges Format, Bild zu gross) werden geloggt und als
-      // JSON mit dem Feld "error" im Out-Bucket abgelegt. So bekommt test.sh
-      // eine Antwort, statt bis zum Timeout zu warten. Es wird bewusst nicht
-      // erneut geworfen, damit Lambda die Funktion nicht automatisch wiederholt.
+      // Bei einem Fehler (z. B. ungültiges Format, Bild zu gross) speichern wir
+      // eine JSON-Datei mit dem Feld "error". So bekommt test.sh eine Antwort
+      // und wartet nicht bis zum Timeout. Wir werfen den Fehler bewusst nicht
+      // erneut, sonst würde Lambda die Funktion automatisch wiederholen.
       console.error(`Fehler bei ${key}: ${err.name} - ${err.message}`);
       await schreibeJson(resultKey, {
         error: err.name,
