@@ -253,7 +253,27 @@ an den Skripten gearbeitet hat und das README wie die Lehrperson liest.
 
 ### Reflexion
 
-TODO – wird am Ende gemeinsam geschrieben (was lief gut, was nicht, was würden wir anders machen).
+Insgesamt ist das Projekt gut gelaufen: Der Service tut, was der Projektauftrag verlangt, und alle vier
+Testfälle sind bestanden. Die Aufgabenverteilung (Infrastruktur, Lambda, Test) hat funktioniert, und die
+frühen Commits haben uns geholfen, schon in der ersten Woche einen lauffähigen Durchstich zu haben.
+
+**Was gut lief**
+
+- Die Skripte sind mehrfach ausführbar. Dank `config.env` stehen alle Namen an einer Stelle.
+- `init.sh` und `test.sh` liefen im Learner Lab fehlerfrei, auch nach der Vereinfachung am 16.12.2026.
+- Die Lambda schreibt auch bei einer ungültigen Datei ein Ergebnis, deshalb wartet `test.sh` nie bis zum Timeout.
+
+**Was schwierig war**
+
+- Abgelaufene Credentials und das Lab-Terminal mit veralteter AWS CLI kosteten Zeit. Wir arbeiten deshalb
+  auf einem eigenen Linux-Client.
+- Die Skripte waren zuerst zu komplex. Wir haben sie vereinfacht, damit wir jede Zeile erklären können.
+
+**Was wir beim nächsten Mal anders machen**
+
+- Den Abnahmetest nach README früher ansetzen, damit Lücken in der Anleitung früher auffallen.
+- Testfotos mit klarer Lizenz von Anfang an bereitstellen.
+- Nach jeder Änderung an den Skripten die Testfälle gleich wiederholen und dokumentieren.
 
 ## Repo-Struktur
 
