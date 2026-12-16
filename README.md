@@ -251,10 +251,7 @@ Komponente verstehen.
 |---|---|
 | Überblick, Architektur, Inbetriebnahme, Konfiguration (dieses README) | Johannes |
 | Verwendung (dieses README), [Testprotokoll](tests/README.md) mit Screenshots | Enes |
-| KI-Nutzung, Projektorganisation, Reflexion (dieses README), Abnahmetest | Jesse |
-
-Den **Abnahmetest** (frischer Lauf nur nach dem README in einem neuen Learner Lab) macht Jesse, weil er nicht
-an den Skripten gearbeitet hat und das README wie die Lehrperson liest.
+| KI-Nutzung, Projektorganisation, Reflexion (dieses README) | Jesse |
 
 ### Zeitplan
 
@@ -265,7 +262,6 @@ an den Skripten gearbeitet hat und das README wie die Lehrperson liest.
 | Funktion | 10.12. | Lambda und `test.sh` funktionieren | Am 09.12. im Learner Lab getestet (bekannte Person, mehrere Personen, unbekanntes Gesicht) |
 | Härten | 13.12. | Skripte mehrfach ausführbar, Namen konfigurierbar | `init.sh` und `test.sh` am 09.12. mehrfach fehlerfrei ausgeführt, Namen in `config.env` |
 | Tests & Doku | 18.12. | ≥ 3 Testfälle mit Screenshots, Doku komplett | Vier Testfälle am 09.12. dokumentiert, Doku und Reflexion am 16.12. geschrieben |
-| Abnahme | 22.12. | Frischer Testlauf nur nach README, Lücken schliessen | Jesse führt ihn in einem neuen Learner Lab bis 22.12. durch |
 | Abgabe | 23.12. | Repo-Link per Teams an die Lehrperson, danach keine Commits mehr | Link bis 23.12., 23:59 Uhr per Teams; Lehrperson `frm1971` wird als Collaborator eingeladen |
 
 ### Probleme und Lösungen
@@ -296,7 +292,7 @@ frühen Commits haben uns geholfen, schon in der ersten Woche einen lauffähigen
 
 **Was wir beim nächsten Mal anders machen**
 
-- Den Abnahmetest nach README früher ansetzen, damit Lücken in der Anleitung früher auffallen.
+- Die Anleitung früher von jemandem testen lassen, der nicht an den Skripten gearbeitet hat, damit Lücken früher auffallen.
 - Testfotos mit klarer Lizenz von Anfang an bereitstellen.
 - Nach jeder Änderung an den Skripten die Testfälle gleich wiederholen und dokumentieren.
 
