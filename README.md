@@ -193,7 +193,9 @@ Eingesetztes Tool: **Claude Code (Anthropic)** als Programmierassistent im Chat.
 | Dieses README, [Projektorganisation](#projektorganisation) | Entwürfe von Claude | Inhalte werden vom Team geprüft und ergänzt |
 | [Testprotokoll](tests/README.md) und [Testfälle](tests/testfall-1.md) | Text von Claude aus unseren Screenshots formuliert | Tests selbst durchgeführt, Screenshots selbst gemacht, Ergebnisse geprüft |
 
-Bis zum Stand vom 09.12.2026 haben wir am KI-Code noch nichts geändert. Spätere Anpassungen tragen wir hier nach.
+Änderungen am KI-Code:
+
+- **16.12.2026:** Auf unseren Wunsch hat Claude `init.sh`, `test.sh` und `lambda/index.mjs` vereinfacht, damit wir jede Zeile erklären können (weniger Hilfsfunktionen, einfachere Kommentare, Trigger als lesbares JSON). Das Verhalten ist gleich geblieben. Geprüft mit `shellcheck` und simulierter AWS-CLI bzw. simuliertem SDK. Die Tests im [Testprotokoll](tests/README.md) stammen vom Stand vom 09.12.2026.
 
 ### Ohne KI (Team)
 
