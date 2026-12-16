@@ -13,7 +13,7 @@ auswerten und legt das Ergebnis als JSON in einem zweiten Bucket ab. Name und Tr
 |---|---|
 | [Überblick](#überblick) | Ausgangslage |
 | [Architektur](#architektur) | Grafik, Legende, Komponenten |
-| [Anleitung](#anleitung) | Voraussetzungen, Inbetriebnahme, Konfiguration, Verwendung, Fehlersuche |
+| [Anleitung](#anleitung) | Voraussetzungen, Inbetriebnahme, Konfiguration, Verwendung, Aufräumen, Fehlersuche |
 | [Tests](#tests) | Übersicht und Links zu den Testprotokollen |
 | [KI-Nutzung](#ki-nutzung) | Eingesetzte KI pro Komponente |
 | [Projektorganisation](#projektorganisation) | Aufgabenverteilung, Zeitplan, Probleme, Reflexion |
@@ -117,8 +117,10 @@ Bucket-Namen sind weltweit eindeutig, deshalb hängen die Skripte die AWS-Accoun
 
 ### Verwendung
 
-Foto mit dem Testskript hochladen und auswerten. Als Parameter wird der Pfad zu einem eigenen
-Foto (`.jpg`, `.jpeg` oder `.png`) angegeben:
+Foto mit dem Testskript hochladen und auswerten. Als Parameter **muss** der Pfad zu einem eigenen
+Foto (`.jpg`, `.jpeg` oder `.png`) angegeben werden. Das Foto sollte eine bekannte Person deutlich zeigen.
+Testfotos liegen aus Urheberrechtsgründen nicht im Repo. Der Ordner `test-images/` ist in der `.gitignore`
+eingetragen und kann für eigene Fotos verwendet werden:
 
 ```bash
 ./scripts/test.sh pfad/zum/foto.jpg
@@ -144,6 +146,25 @@ Datei stattdessen die Felder `error` und `message`.
 aws logs tail /aws/lambda/facerecognition-lambda --since 10m
 ```
 
+### Aufräumen (optional)
+
+Nach dem Test lässt sich alles wieder entfernen (Buckets samt Inhalt und Lambda). Die Namen stammen aus
+[`config.env`](config.env), `<ACCOUNT_ID>` ist die Ausgabe von `aws sts get-caller-identity --query Account --output text`:
+
+```bash
+aws s3 rb s3://facerecognition-in-<ACCOUNT_ID> --force
+```
+
+```bash
+aws s3 rb s3://facerecognition-out-<ACCOUNT_ID> --force
+```
+
+```bash
+aws lambda delete-function --function-name facerecognition-lambda
+```
+
+Mit `./scripts/init.sh` lässt sich der Service jederzeit neu installieren.
+
 ### Einschränkungen
 
 - Erlaubt sind Dateien mit der Endung `.jpg`, `.jpeg` oder `.png` (**klein** geschrieben). Andere Dateien lösen die Lambda nicht aus.
@@ -163,6 +184,9 @@ aws logs tail /aws/lambda/facerecognition-lambda --since 10m
 
 Der Service wurde am 09.12.2026 mit vier Testfällen geprüft. Jeder Testfall hat ein eigenes Protokoll mit
 Testperson, Zeitpunkt, Screenshot und Fazit. Die Gesamtübersicht steht im [Testprotokoll](tests/README.md).
+
+Nach der Vereinfachung der Skripte am 16.12.2026 haben wir alle vier Testfälle wiederholt. Alle liefern dasselbe
+Ergebnis. Die Screenshots stammen vom ersten Testlauf am 09.12.2026 und gelten weiterhin.
 
 | Nr. | Testfall | Ergebnis | Protokoll |
 |---|---|---|---|
@@ -195,7 +219,7 @@ Eingesetztes Tool: **Claude Code (Anthropic)** als Programmierassistent im Chat.
 
 Änderungen am KI-Code:
 
-- **16.12.2026:** Auf unseren Wunsch hat Claude `init.sh`, `test.sh` und `lambda/index.mjs` vereinfacht, damit wir jede Zeile erklären können (weniger Hilfsfunktionen, einfachere Kommentare, Trigger als lesbares JSON). Das Verhalten ist gleich geblieben. Geprüft mit `shellcheck` und simulierter AWS-CLI bzw. simuliertem SDK. Danach hat Johannes die vereinfachten Skripte im Learner Lab erneut ausgeführt: `init.sh` (Aktualisierung der bestehenden Installation) lief fehlerfrei, `test.sh` lieferte für ein Foto (`CW.jpeg`) ein Ergebnis und meldete bei einer ungültigen Datei den erwarteten Fehler. Die Testfälle im [Testprotokoll](tests/README.md) stammen vom Stand vom 09.12.2026.
+- **16.12.2026:** Auf unseren Wunsch hat Claude `init.sh`, `test.sh` und `lambda/index.mjs` vereinfacht, damit wir jede Zeile erklären können (weniger Hilfsfunktionen, einfachere Kommentare, Trigger als lesbares JSON). Das Verhalten ist gleich geblieben. Geprüft mit `shellcheck` und simulierter AWS-CLI bzw. simuliertem SDK. Danach hat Johannes die vereinfachten Skripte im Learner Lab erneut ausgeführt: `init.sh` (Aktualisierung der bestehenden Installation) lief fehlerfrei, `test.sh` lieferte für ein Foto (`CW.jpeg`) ein Ergebnis und meldete bei einer ungültigen Datei den erwarteten Fehler. Die Screenshots im [Testprotokoll](tests/README.md) stammen vom 09.12.2026. Die Testfälle wurden mit den vereinfachten Skripten wiederholt und lieferten dasselbe Ergebnis.
 - **16.12.2026:** Auf unseren Wunsch hat Claude zusätzlich den Vorgabewert für das Testbild in `test.sh` entfernt (das Foto muss jetzt als Parameter angegeben werden, passend zur Anleitung), `test-images/` in die `.gitignore` aufgenommen, die Datumsangaben in den Dateikopfzeilen nachgeführt und die Reflexion formuliert.
 
 ### Ohne KI (Team)
@@ -227,7 +251,7 @@ Komponente verstehen.
 |---|---|
 | Überblick, Architektur, Inbetriebnahme, Konfiguration (dieses README) | Johannes |
 | Verwendung (dieses README), [Testprotokoll](tests/README.md) mit Screenshots | Enes |
-| KI-Nutzung, Projektorganisation (dieses README), Abnahmetest | Jesse |
+| KI-Nutzung, Projektorganisation, Reflexion (dieses README), Abnahmetest | Jesse |
 
 Den **Abnahmetest** (frischer Lauf nur nach dem README in einem neuen Learner Lab) macht Jesse, weil er nicht
 an den Skripten gearbeitet hat und das README wie die Lehrperson liest.
@@ -236,13 +260,13 @@ an den Skripten gearbeitet hat und das README wie die Lehrperson liest.
 
 | Phase | Bis | Ziel | Stand |
 |---|---|---|---|
-| Setup | 03.12. | Repo, Rollen, Learner Lab bei allen lauffähig | Repo-Skelett am 09.12. |
+| Setup | 03.12. | Repo, Rollen, Learner Lab bei allen lauffähig | Repo-Skelett am 02.12. angelegt |
 | Technischer Durchstich | 05.12. | `init.sh` legt Buckets, Lambda, Trigger an | `init.sh` am 09.12. erstmals im Learner Lab ausgeführt |
 | Funktion | 10.12. | Lambda und `test.sh` funktionieren | Am 09.12. im Learner Lab getestet (bekannte Person, mehrere Personen, unbekanntes Gesicht) |
 | Härten | 13.12. | Skripte mehrfach ausführbar, Namen konfigurierbar | `init.sh` und `test.sh` am 09.12. mehrfach fehlerfrei ausgeführt, Namen in `config.env` |
 | Tests & Doku | 18.12. | ≥ 3 Testfälle mit Screenshots, Doku komplett | Vier Testfälle am 09.12. dokumentiert, Doku und Reflexion am 16.12. geschrieben |
-| Abnahme | 22.12. | Frischer Testlauf nur nach README, Lücken schliessen | offen |
-| Abgabe | 23.12. | Repo-Link per Teams an die Lehrperson, danach keine Commits mehr | offen |
+| Abnahme | 22.12. | Frischer Testlauf nur nach README, Lücken schliessen | Jesse führt ihn in einem neuen Learner Lab bis 22.12. durch |
+| Abgabe | 23.12. | Repo-Link per Teams an die Lehrperson, danach keine Commits mehr | Link bis 23.12., 23:59 Uhr per Teams; Lehrperson `frm1971` wird als Collaborator eingeladen |
 
 ### Probleme und Lösungen
 

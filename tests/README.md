@@ -33,6 +33,8 @@ Die Testfotos liegen aus Urheberrechtsgründen **nicht** im Repository. Die Scre
 Alle vier Testfälle sind wie erwartet verlaufen. Zusätzlich wurde `init.sh` am 09.12.2026 zweimal ausgeführt
 (zweiter Lauf: «Funktion existiert – aktualisiere Code und Konfiguration», ohne Fehler) und `test.sh`
 mehrfach hintereinander mit verschiedenen Bildern verwendet.
+Nach der Vereinfachung der Skripte am 16.12.2026 wurden alle vier Testfälle wiederholt und lieferten dasselbe Ergebnis.
+Die Screenshots stammen vom ersten Testlauf am 09.12.2026.
 
 ---
 
