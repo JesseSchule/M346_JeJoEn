@@ -262,12 +262,12 @@ Eingesetztes Tool: **Claude Code (Anthropic)** als Programmierassistent im Chat.
 
 | Komponente | Umfang der KI | Eigener Beitrag des Teams |
 |---|---|---|
-| [`config.env`](config.env), `.gitignore`, `.gitattributes`, Repo-Struktur | Von Claude erstellt | Struktur nach unserem Projektplan; Runtime `nodejs22.x` im Learner Lab geprüft |
-| [`scripts/init.sh`](scripts/init.sh) | Von Claude geschrieben, mit simulierter AWS-CLI geprüft | Im Learner Lab ausgeführt, zweiter Lauf zur Prüfung der Wiederholbarkeit |
-| [`scripts/test.sh`](scripts/test.sh) | Von Claude geschrieben, mit simulierter AWS-CLI geprüft | Mit eigenen Fotos im Learner Lab getestet |
-| [`lambda/index.mjs`](lambda/index.mjs) | Von Claude geschrieben, mit simuliertem SDK geprüft | Im Learner Lab mit Rekognition getestet |
-| Dieses README, [Projektorganisation](#projektorganisation) | Entwürfe von Claude | Inhalte werden vom Team geprüft und ergänzt |
-| [Testprotokoll](tests/README.md) und [Testfälle](tests/testfall-1.md) | Text von Claude aus unseren Screenshots formuliert | Tests selbst durchgeführt, Screenshots selbst gemacht, Ergebnisse geprüft |
+| [`config.env`](config.env), `.gitignore`, `.gitattributes`, Repo-Struktur | Von Claude erstellt | Von uns reviewed und angepasst: Struktur nach unserem Projektplan; Runtime `nodejs22.x` im Learner Lab geprüft |
+| [`scripts/init.sh`](scripts/init.sh) | Von Claude geschrieben, mit simulierter AWS-CLI geprüft | Code von uns reviewed und abgeändert; im Learner Lab ausgeführt, zweiter Lauf zur Prüfung der Wiederholbarkeit |
+| [`scripts/test.sh`](scripts/test.sh) | Von Claude geschrieben, mit simulierter AWS-CLI geprüft | Code von uns reviewed und abgeändert; mit eigenen Fotos im Learner Lab getestet |
+| [`lambda/index.mjs`](lambda/index.mjs) | Von Claude geschrieben, mit simuliertem SDK geprüft | Code von uns reviewed und abgeändert; im Learner Lab mit Rekognition getestet |
+| Dieses README, [Projektorganisation](#projektorganisation) | Entwürfe von Claude | Von uns reviewed, geprüft, angepasst und ergänzt |
+| [Testprotokoll](tests/README.md) und [Testfälle](tests/testfall-1.md) | Text von Claude aus unseren Screenshots formuliert | Texte von uns reviewed und angepasst; Tests selbst durchgeführt, Screenshots selbst gemacht, Ergebnisse geprüft |
 
 Änderungen am KI-Code:
 
